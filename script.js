@@ -1,21 +1,10 @@
-/* script.js — ZensFox Clean Stable Build
-   ✨ Fix:
-   - Preview works modal fully working
-   - No translation system
-   - No nav conflict
-   - Works fine on Acode/mobile preview
-*/
-
 (() => {
   "use strict";
 
-  /* -------------------------
-     Helpers
-  ------------------------- */
   const $q = (sel, root = document) => root.querySelector(sel);
   const $qa = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
-  const pageIds = ["home", "about", "works", "contact"];
+  const pageIds = ["home", "about", "works", "plugins", "contact"];
   let current = "home";
   const prefersReducedMotion =
     window.matchMedia &&
@@ -47,12 +36,14 @@
       home: "Home",
       about: "Fursona",
       works: "Works",
+      plugins: "Plugins",
       contact: "Contact",
     };
     const subs = {
       home: "Crafting calm.",
       about: "About my fursona.",
       works: "Some of art works.",
+      plugins: "Godot tools & addons.",
       contact: "Connect with me.",
     };
     if (panelTitle) panelTitle.textContent = titles[name] || "Home";
